@@ -5,12 +5,31 @@
 }
 
 body {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: #f0f2f5;
   min-height: 100vh;
-  background: #fafafa;
-  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 24px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+header h1 {
+  font-size: 30px;
+  font-weight: 700;
+  color: #1a1a2e;
+  letter-spacing: -0.5px;
+}
+
+header p {
+  font-size: 15px;
+  color: #6c757d;
+  margin-top: 4px;
 }
 
 .grid {
@@ -20,14 +39,21 @@ body {
     "img1 img2 img3"
     "img1 img5 img3"
     "img4 img5 img6";
-  gap: 10px;
+  gap: 12px;
   width: 100%;
   max-width: 1100px;
 }
 
 .item {
-  border-radius: 8px;
+  position: relative;
+  border-radius: 12px;
   overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.3s;
+}
+
+.item:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
 }
 
 .item img {
@@ -35,6 +61,31 @@ body {
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.4s ease;
+}
+
+.item:hover img {
+  transform: scale(1.06);
+}
+
+.item figcaption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 16px 18px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.65));
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.item:hover figcaption {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .item-1 { grid-area: img1; }
@@ -45,6 +96,10 @@ body {
 .item-6 { grid-area: img6; }
 
 @media (max-width: 768px) {
+  body {
+    padding: 20px 16px;
+  }
+
   .grid {
     grid-template-columns: 1fr 1fr;
     grid-template-areas:
@@ -52,6 +107,11 @@ body {
       "img2 img3"
       "img5 img5"
       "img4 img6";
+    gap: 10px;
+  }
+
+  header h1 {
+    font-size: 24px;
   }
 }
 
@@ -65,5 +125,10 @@ body {
       "img4"
       "img5"
       "img6";
+  }
+
+  .item figcaption {
+    opacity: 1;
+    transform: none;
   }
 }
